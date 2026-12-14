@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Интерактивный ИИ-Квест</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+    <!-- Кнопка сворачивания панели -->
+    <button id="toggle-panel-btn">◀</button>
+
+    <!-- Левая панель (Карта) -->
+    <div class="left-panel" id="left-panel">
+        <div class="panel-header">
+            <h2>Карта</h2>
+            <div class="header-btns">
+                <button id="generate-tree-btn" style="background: #4dff88; color: #000; font-weight: bold;">Создать карту</button>
+                <button id="reset-btn">Сброс</button>
+            </div>
+        </div>
+        <div class="canvas-container">
+            <canvas id="treeCanvas"></canvas>
+        </div>
+    </div>
+
+    <!-- Правая панель (Чат и Конспекты) -->
+    <div class="right-panel" id="right-panel">
+        
+        <!-- Контейнер для конспектов (изначально скрыт) -->
+        <div id="notes-container" style="display: none; margin-bottom: 15px; max-height: 35vh; overflow-y: auto; background: #222; padding: 15px; border-radius: 8px; border-left: 5px solid #4da6ff;"></div>
+
+        <!-- Чат -->
+        <div class="chat" id="chat-box">
+            <div class="msg bot"><b>ИИ:</b> Привет! Выбери тему на карте слева. Нажми на круг (теория), чтобы получить конспект, или на квадрат (практика), чтобы решить задачу.</div>
+        </div>
+        
+        <!-- Панель заданий (скрыта по умолчанию) -->
+        <div id="task-panel" style="display: none; margin-bottom: 10px;">
+            <textarea id="code-input" placeholder="Напиши свой код на C++ здесь..." style="width: 100%; height: 80px; background: #111; color: #4dff88; font-family: monospace; padding: 10px; border: 1px solid #4dff88; border-radius: 5px; resize: vertical;"></textarea>
+            <div style="display: flex; gap: 10px; margin-top: 5px;">
+                <button id="check-btn" style="flex: 1; background: #4dff88; color: #000; font-weight: bold;">Проверить код</button>
+                <button id="complete-btn" style="flex: 1; background: #FFD700; color: #000; font-weight: bold;">Завершить</button>
+            </div>
+        </div>
+
+        <!-- Поле ввода сообщений -->
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Задай вопрос...">
+            <button id="send-btn">Отправить</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
